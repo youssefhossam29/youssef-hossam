@@ -50,6 +50,7 @@ export const siteConfig = {
   logos: {
     // Header Avatar Logo (Default: new modern sticker style)
     header: "/logo/logo-avatar-new.svg",
+    headerLight: "/logo/logo-avatar-new-light.svg",
     headerDark: "/logo/logo-avatar-new-dark.png",
     headerOriginal: "/logo/logo-avatar.svg",
     // Wordmark logos

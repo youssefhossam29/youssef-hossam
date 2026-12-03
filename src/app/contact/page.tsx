@@ -49,7 +49,7 @@ export default function ContactPage() {
               <span>Start a Conversation</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] tracking-tight">
               Let&apos;s Talk For Your Next Projects
             </h1>
 
@@ -68,7 +68,7 @@ export default function ContactPage() {
             <div className="lg:col-span-5 flex flex-col gap-5">
               <div style={{ padding: "20px" }} className="glass-card flex flex-col gap-5">
                 <div className="flex flex-col gap-2">
-                  <h2 className="text-2xl font-bold text-white mb-1">Contact Information</h2>
+                  <h2 className="text-2xl font-bold text-[var(--color-text)] mb-1">Contact Information</h2>
                   <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
                     Feel free to reach out via email or phone. I prioritize fast responses, typically replying within a few hours.
                   </p>
@@ -78,7 +78,7 @@ export default function ContactPage() {
                   {/* Location */}
                   <div
                     style={{ padding: "10px" }}
-                    className="flex items-start gap-4 rounded-xl bg-white/[0.03] border border-white/8"
+                    className="flex items-start gap-4 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]"
                   >
                     <div className="text-[var(--color-primary-light)] shrink-0 bg-transparent border-0 p-1">
                       <MapPin className="w-5 h-5" />
@@ -87,7 +87,7 @@ export default function ContactPage() {
                       <h4 className="text-xs uppercase font-bold tracking-wider text-[var(--color-text-dim)] mb-1">
                         Location
                       </h4>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-[var(--color-text)]">
                         {siteConfig.brand.location}
                       </p>
                     </div>
@@ -96,7 +96,7 @@ export default function ContactPage() {
                   {/* Email */}
                   <div
                     style={{ padding: "10px" }}
-                    className="flex items-start justify-between gap-3 rounded-xl bg-white/[0.03] border border-white/8"
+                    className="flex items-start justify-between gap-3 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]"
                   >
                     <div className="flex items-start gap-4">
                       <div className="text-[var(--color-accent)] shrink-0 bg-transparent border-0 p-1">
@@ -108,7 +108,7 @@ export default function ContactPage() {
                         </h4>
                         <a
                           href={`mailto:${siteConfig.brand.email}`}
-                          className="text-sm font-semibold text-white hover:text-[var(--color-primary-light)] transition-colors break-all"
+                          className="text-sm font-semibold text-[var(--color-text)] hover:text-[var(--color-primary-light)] transition-colors break-all"
                         >
                           {siteConfig.brand.email}
                         </a>
@@ -117,12 +117,12 @@ export default function ContactPage() {
                     <button
                       onClick={handleCopyEmail}
                       style={{ backgroundColor: "transparent", border: "none" }}
-                      className="p-2.5 rounded-xl bg-transparent hover:bg-white/10 text-white transition-colors shrink-0 border-0"
+                      className="p-2.5 rounded-xl bg-transparent hover:bg-[var(--color-surface-subtle-hover)] text-[var(--color-text)] transition-colors shrink-0 border-0"
                       title="Copy email"
                       aria-label="Copy email"
                     >
                       {copied ? (
-                        <Check className="w-4 h-4 text-emerald-400" />
+                        <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       ) : (
                         <Copy className="w-4 h-4 text-[var(--color-text-muted)]" />
                       )}
@@ -132,9 +132,9 @@ export default function ContactPage() {
                   {/* Phone */}
                   <div
                     style={{ padding: "10px" }}
-                    className="flex items-start gap-4 rounded-xl bg-white/[0.03] border border-white/8"
+                    className="flex items-start gap-4 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]"
                   >
-                    <div className="text-emerald-400 shrink-0 bg-transparent border-0 p-1">
+                    <div className="text-emerald-600 dark:text-emerald-400 shrink-0 bg-transparent border-0 p-1">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -145,7 +145,7 @@ export default function ContactPage() {
                         href={siteConfig.brand.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-white hover:text-emerald-400 transition-colors"
+                        className="text-sm font-semibold text-[var(--color-text)] hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                       >
                         {siteConfig.brand.phone}
                       </a>
@@ -163,7 +163,7 @@ export default function ContactPage() {
                       href={siteConfig.social.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5 shadow-sm"
+                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] text-[var(--color-text)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5 shadow-sm"
                       aria-label="GitHub Profile"
                     >
                       <GithubIcon className="w-5 h-5" />
@@ -172,7 +172,7 @@ export default function ContactPage() {
                       href={siteConfig.social.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5 shadow-sm"
+                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] text-[var(--color-text)] border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5 shadow-sm"
                       aria-label="LinkedIn Profile"
                     >
                       <LinkedinIcon className="w-5 h-5" />
@@ -181,7 +181,7 @@ export default function ContactPage() {
                       href={siteConfig.social.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-emerald-400 border border-white/10 hover:border-emerald-500 transition-all hover:-translate-y-0.5 shadow-sm"
+                      className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] text-emerald-600 dark:text-emerald-400 border border-[var(--color-border)] hover:border-emerald-500 transition-all hover:-translate-y-0.5 shadow-sm"
                       aria-label="WhatsApp"
                     >
                       <WhatsAppIcon className="w-5 h-5" />
@@ -193,13 +193,13 @@ export default function ContactPage() {
 
             {/* Right: Contact Form (Padding: 20px, Gap: 20px) */}
             <div className="lg:col-span-7">
-              <div style={{ padding: "20px" }} className="glass-card border border-white/10 shadow-2xl flex flex-col gap-5">
+              <div style={{ padding: "20px" }} className="glass-card border border-[var(--color-border)] shadow-2xl flex flex-col gap-5">
                 {isSubmitted ? (
                   <div className="py-16 text-center flex flex-col items-center justify-center gap-5">
-                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30">
+                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30">
                       <CheckCircle className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white">Message Sent Successfully!</h3>
+                    <h3 className="text-2xl font-bold text-[var(--color-text)]">Message Sent Successfully!</h3>
                     <p className="text-sm text-[var(--color-text-muted)] max-w-md mx-auto">
                       Thank you for reaching out, {formData.fullName}. I have received your message and will review it promptly.
                     </p>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                           style={{ padding: "10px 16px", borderRadius: "14px" }}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
+                          className="w-full rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
                         />
                       </div>
 
@@ -243,7 +243,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           style={{ padding: "10px 16px", borderRadius: "14px" }}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
+                          className="w-full rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
                         />
                       </div>
                     </div>
@@ -261,7 +261,7 @@ export default function ContactPage() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           style={{ padding: "10px 16px", borderRadius: "14px" }}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
+                          className="w-full rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
                         />
                       </div>
 
@@ -278,7 +278,7 @@ export default function ContactPage() {
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           style={{ padding: "10px 16px", borderRadius: "14px" }}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
+                          className="w-full rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm"
                         />
                       </div>
                     </div>
@@ -296,7 +296,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         style={{ padding: "10px 16px", borderRadius: "14px" }}
-                        className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm resize-none"
+                        className="w-full rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm resize-none"
                       />
                     </div>
 

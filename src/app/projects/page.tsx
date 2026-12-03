@@ -27,15 +27,15 @@ export default function ProjectsPage() {
               <span>Production Systems & Case Studies</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] tracking-tight leading-tight">
               Production-Grade Backends &{" "}
               <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary-light)] via-sky-400 to-[var(--color-accent)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary-light)] via-sky-500 dark:via-sky-400 to-[var(--color-accent)]">
                 High-Converting Web Platforms
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
+            <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed max-w-3xl mx-auto font-normal">
               A verified portfolio of 17+ live systems engineered for reliability and revenue. From high-concurrency Laravel REST APIs, real-time WebSockets, and payment gateways (Paymob &amp; Stripe) to bespoke WooCommerce and LMS architectures built for speed, security, and scale.
             </p>
           </div>

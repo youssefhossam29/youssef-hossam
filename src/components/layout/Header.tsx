@@ -1,17 +1,40 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { Menu, X, Download, Moon, Sun, Globe } from "lucide-react";
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("theme-change", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("theme-change", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getThemeSnapshot(): "dark" | "light" {
+  return document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark";
+}
+
+function getServerThemeSnapshot(): "dark" | "light" {
+  return "dark";
+}
+
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
   const [lang, setLang] = useState<"EN" | "AR">("EN");
 
   useEffect(() => {
@@ -33,8 +56,13 @@ export default function Header() {
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+    window.dispatchEvent(new Event("theme-change"));
   };
 
   const toggleLang = () => {
@@ -45,7 +73,7 @@ export default function Header() {
     <>
       <header
         style={{ padding: "10px" }}
-        className="sticky top-0 w-full z-50 transition-all duration-200 bg-[#0B1120]/90 backdrop-blur-xl border-b border-white/10"
+        className="sticky top-0 w-full z-50 transition-all duration-200 bg-[var(--glass-header-bg)] backdrop-blur-xl border-b border-[var(--color-border)]"
       >
         <div className="page-container flex items-center justify-between gap-4 sm:gap-6">
           {/* Brand Logo - Increased size, responsive, preserves aspect ratio */}
@@ -61,7 +89,15 @@ export default function Header() {
                 width={320}
                 height={80}
                 priority
-                className="h-14 sm:h-16 md:h-16 lg:h-[62px] w-auto object-contain"
+                className="hidden dark:block h-14 sm:h-16 md:h-16 lg:h-[62px] w-auto object-contain"
+              />
+              <Image
+                src={siteConfig.logos.headerLight}
+                alt={siteConfig.brand.name}
+                width={320}
+                height={80}
+                priority
+                className="block dark:hidden h-14 sm:h-16 md:h-16 lg:h-[62px] w-auto object-contain"
               />
             </div>
           </Link>
@@ -81,7 +117,7 @@ export default function Header() {
                   className={`h-10 inline-flex items-center justify-center rounded-xl text-sm font-semibold transition-all duration-200 border ${
                     isActive
                       ? "bg-[var(--color-primary)] text-white shadow-md shadow-[var(--color-primary)]/40 font-bold border-white/15"
-                      : "text-slate-300 hover:text-white hover:bg-white/10 border-transparent hover:border-white/10"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 border-transparent hover:border-slate-200 dark:hover:border-white/10"
                   }`}
                 >
                   {item.label}
@@ -92,31 +128,31 @@ export default function Header() {
 
           {/* Controls & CTA (Desktop): All items standardized to same height (h-10) */}
           <div className="hidden md:flex items-center gap-3">
-            {/* Temporarily hidden: Language & Theme Switchers
+            {/* Temporarily hidden: Language Switcher
             <button
               onClick={toggleLang}
               style={{ padding: "8px" }}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-[var(--color-text)] transition-all duration-200 shadow-sm"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text)] transition-all duration-200 shadow-sm"
               title={lang === "EN" ? "Switch language to Arabic" : "تغيير اللغة إلى الإنجليزية"}
               aria-label={lang === "EN" ? "Switch to Arabic language" : "Switch to English language"}
             >
               <Globe className="w-4 h-4 text-[var(--color-primary-light)]" />
             </button>
+            */}
 
             <button
               onClick={toggleTheme}
               style={{ padding: "8px" }}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-[var(--color-text)] transition-all duration-200 shadow-sm"
-              aria-label="Toggle Theme"
-              title="Toggle Theme"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text)] transition-all duration-200 shadow-sm cursor-pointer"
+              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {theme === "dark" ? (
                 <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-indigo-400" />
+                <Moon className="w-4 h-4 text-[var(--color-primary)]" />
               )}
             </button>
-            */}
 
             {/* CV Download Button: Same height (h-10) with btn-base btn-primary styling & hover */}
             <a
@@ -132,32 +168,33 @@ export default function Header() {
             </a>
           </div>
 
-          {/* Mobile Right Controls: Hamburger */}
+          {/* Mobile Right Controls: Theme Toggle + Hamburger */}
           <div className="flex md:hidden items-center gap-2">
-            {/* Temporarily hidden: Language & Theme Switchers
+            {/* Temporarily hidden: Language Switcher
             <button
               onClick={toggleLang}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)]"
               title="Switch Language"
               aria-label="Switch Language"
             >
               <Globe className="w-4 h-4 text-[var(--color-primary-light)]" />
             </button>
+            */}
             <button
               onClick={toggleTheme}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white"
-              aria-label="Toggle Theme"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-colors cursor-pointer"
+              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {theme === "dark" ? (
                 <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-indigo-400" />
+                <Moon className="w-4 h-4 text-[var(--color-primary)]" />
               )}
             </button>
-            */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface-subtle-hover)] transition-colors"
               aria-label="Open Navigation Menu"
             >
               <Menu className="w-5 h-5" />
@@ -179,7 +216,7 @@ export default function Header() {
         {/* Top Bar inside Sidebar: padding: 15px & larger logo */}
         <div
           style={{ padding: "15px" }}
-          className="flex items-center justify-between border-b border-white/10 min-h-[96px] gap-3"
+          className="flex items-center justify-between border-b border-[var(--color-border)] min-h-[96px] gap-3"
         >
           <div className="flex items-center gap-3">
             <Link
@@ -192,39 +229,47 @@ export default function Header() {
                 alt={siteConfig.brand.name}
                 width={320}
                 height={80}
-                className="h-20 sm:h-24 w-auto object-contain"
+                className="hidden dark:block h-20 sm:h-24 w-auto object-contain"
+              />
+              <Image
+                src={siteConfig.logos.headerLight}
+                alt={siteConfig.brand.name}
+                width={320}
+                height={80}
+                className="block dark:hidden h-20 sm:h-24 w-auto object-contain"
               />
             </Link>
 
-            {/* Temporarily hidden: Language & Theme Controls right next to the Logo
             <div className="flex items-center gap-2">
+              {/* Temporarily hidden: Language Switcher
               <button
                 onClick={toggleLang}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface-subtle-hover)] transition-colors"
                 title="Switch Language"
                 aria-label="Switch Language"
               >
                 <Globe className="w-4 h-4 text-[var(--color-primary-light)]" />
               </button>
+              */}
               <button
                 onClick={toggleTheme}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
-                aria-label="Toggle Theme"
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface-subtle-hover)] transition-colors cursor-pointer"
+                aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
                 {theme === "dark" ? (
                   <Sun className="w-4 h-4 text-amber-400" />
                 ) : (
-                  <Moon className="w-4 h-4 text-indigo-400" />
+                  <Moon className="w-4 h-4 text-[var(--color-primary)]" />
                 )}
               </button>
             </div>
-            */}
           </div>
 
           {/* Close Button: Same w-10 h-10 size as Language and Theme buttons */}
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all duration-200 shadow-sm shrink-0"
+            className="w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-subtle-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-all duration-200 shadow-sm shrink-0"
             aria-label="Close Menu"
           >
             <X className="w-5 h-5" />
@@ -244,7 +289,7 @@ export default function Header() {
                   className={`text-2xl font-normal tracking-tight transition-all duration-200 ${
                     isActive
                       ? "text-[var(--color-primary-light)] font-normal scale-105"
-                      : "text-white/80 hover:text-white hover:scale-105 font-normal"
+                      : "text-slate-600 dark:text-white/80 hover:text-slate-900 dark:hover:text-white hover:scale-105 font-normal"
                   }`}
                 >
                   {item.label}
@@ -270,11 +315,11 @@ export default function Header() {
         {/* Bottom Bar: padding: 15px */}
         <div
           style={{ padding: "15px" }}
-          className="border-t border-white/10 flex items-center justify-center text-xs text-[var(--color-text-dim)]"
+          className="border-t border-[var(--color-border)] flex items-center justify-center text-xs text-[var(--color-text-dim)]"
         >
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-slate-300">Available for Opportunities</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+            <span className="font-semibold text-[var(--color-text-secondary)]">Available for Opportunities</span>
           </div>
         </div>
       </div>

@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
         {/* Hover Tooltip */}
         <span
           role="tooltip"
-          className="absolute right-16 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#111827] text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-white/10 shadow-xl"
+          className="absolute right-16 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[var(--color-surface)] text-[var(--color-text)] text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-[var(--color-border)] shadow-xl"
         >
           Chat with Youssef
         </span>
