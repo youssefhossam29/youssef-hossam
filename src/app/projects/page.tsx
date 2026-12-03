@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { projectsData, projectCategories, ProjectCategory } from "@/data/projects";
 import ProjectCard from "@/components/common/ProjectCard";
-import { Sparkles } from "lucide-react";
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All");
@@ -24,7 +23,7 @@ export default function ProjectsPage() {
               style={{ padding: "8px 20px" }}
               className="inline-flex items-center gap-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[var(--color-primary)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/25 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[var(--color-primary)]/25 hover:border-white/50 hover:shadow-[0_0_24px_rgba(59,130,246,0.5),inset_0_0_12px_rgba(59,130,246,0.3)]"
             >
-              <span>Production Systems & Case Studies</span>
+              <span>Case Studies</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] tracking-tight leading-tight">
@@ -53,17 +52,15 @@ export default function ProjectsPage() {
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`btn-base ${
-                    isSelected
-                      ? "btn-primary shadow-lg shadow-[var(--color-primary)]/25 scale-105"
-                      : "btn-outline text-[var(--color-text-muted)]"
-                  }`}
+                  className={`btn-base ${isSelected
+                    ? "btn-primary shadow-lg shadow-[var(--color-primary)]/25 scale-105"
+                    : "btn-outline text-[var(--color-text-muted)]"
+                    }`}
                 >
                   <span>{category}</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs bg-transparent border-0 ${
-                      isSelected ? "text-white font-bold" : "text-[var(--color-text-dim)]"
-                    }`}
+                    className={`px-2 py-0.5 rounded-full text-xs bg-transparent border-0 ${isSelected ? "text-white font-bold" : "text-[var(--color-text-dim)]"
+                      }`}
                   >
                     {count}
                   </span>

@@ -4,18 +4,21 @@ import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   CheckCircle,
   Copy,
   Check,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/common/Icons";
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -30,9 +33,36 @@ export default function ContactPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
+
+      setIsSubmitted(true);
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again or reach out directly.";
+      setErrorMessage(msg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -46,7 +76,7 @@ export default function ContactPage() {
               style={{ padding: "8px 20px" }}
               className="self-center w-fit inline-flex items-center gap-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[var(--color-primary)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/25 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[var(--color-primary)]/25 hover:border-white/50 hover:shadow-[0_0_24px_rgba(59,130,246,0.5),inset_0_0_12px_rgba(59,130,246,0.3)]"
             >
-              <span>Start a Conversation</span>
+              <span>GET IN TOUCH</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] tracking-tight">
@@ -54,7 +84,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed max-w-3xl mx-auto">
-              Whether you have a technical opportunity, need architectural consulting for your backend, or want to launch a high-converting web store, I&apos;m ready to connect.
+              Whether you&apos;re hiring a Backend Engineer, need a custom web application, or want to build an E-Commerce or LMS platform—I&apos;m ready to help you scale with confidence.
             </p>
           </div>
 
@@ -129,7 +159,7 @@ export default function ContactPage() {
                     </button>
                   </div>
 
-                  {/* Phone */}
+                  {/* WhatsApp */}
                   <div
                     style={{ padding: "10px" }}
                     className="flex items-start gap-4 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border)]"
@@ -139,7 +169,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="text-xs uppercase font-bold tracking-wider text-[var(--color-text-dim)] mb-1">
-                        Phone & WhatsApp
+                        WhatsApp
                       </h4>
                       <a
                         href={siteConfig.brand.whatsappUrl}
@@ -147,7 +177,7 @@ export default function ContactPage() {
                         rel="noopener noreferrer"
                         className="text-sm font-semibold text-[var(--color-text)] hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                       >
-                        {siteConfig.brand.phone}
+                        {siteConfig.brand.whatsappHandle}
                       </a>
                     </div>
                   </div>
@@ -204,7 +234,17 @@ export default function ContactPage() {
                       Thank you for reaching out, {formData.fullName}. I have received your message and will review it promptly.
                     </p>
                     <button
-                      onClick={() => setIsSubmitted(false)}
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        setFormData({
+                          fullName: "",
+                          email: "",
+                          phone: "",
+                          subject: "",
+                          message: "",
+                        });
+                        setErrorMessage(null);
+                      }}
                       className="btn-base btn-outline mt-4"
                     >
                       <span>Send Another Message</span>
@@ -212,7 +252,9 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <h3 className="text-xl font-bold text-white">Send a Message</h3>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Full Name */}
                       <div className="flex flex-col gap-2">
                         <label htmlFor="fullName" className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
@@ -248,7 +290,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Phone */}
                       <div className="flex flex-col gap-2">
                         <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
@@ -300,13 +342,44 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    {/* Message */}
+                    <textarea
+                      id="message"
+                      required
+                      rows={5}
+                      placeholder="Tell me briefly about your project goals, timeline, or role details..."
+                      aria-label="Project details"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      style={{ padding: "12px 18px", borderRadius: "14px" }}
+                      className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-[var(--color-text-dim)] focus:outline-none focus:border-[var(--color-primary-light)] focus:ring-1 focus:ring-[var(--color-primary-light)] transition-all text-sm resize-none"
+                    />
+
+                    {/* Error Feedback Message */}
+                    {errorMessage && (
+                      <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2.5">
+                        <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
+
                     {/* Submit - Unified Button Standards */}
                     <button
                       type="submit"
-                      className="btn-base btn-primary shadow-lg shadow-[var(--color-primary)]/25 w-full"
+                      disabled={isSubmitting}
+                      className="btn-base btn-primary shadow-lg shadow-[var(--color-primary)]/25 w-full disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span>Send Message</span>
-                      <Send className="w-4 h-4" />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Sending Message...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Message</span>
+                          <Send className="w-4 h-4" />
+                        </>
+                      )}
                     </button>
                   </form>
                 )}

@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { projectsData } from "@/data/projects";
 import ProjectCard from "@/components/common/ProjectCard";
 import TechMarquee from "@/components/common/TechMarquee";
+import TypewriterTitle from "@/components/home/TypewriterTitle";
 import {
   ArrowRight,
   Download,
@@ -12,12 +13,18 @@ import {
   MessageCircle,
   Server,
   Layout,
-  CheckCircle2,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/common/Icons";
 
 export default function HomePage() {
-  const featuredOrder = ["mawrid", "geniusonlineeducation", "hawaaeg"];
+  const featuredOrder = [
+    "mawrid",
+    "hawaaeg",
+    "geniusonlineeducation",
+    "aqlam",
+    "pro-safesquad",
+    "o2h",
+  ];
   const featuredProjects = featuredOrder
     .map((id) => projectsData.find((p) => p.id === id))
     .filter((p): p is (typeof projectsData)[number] => Boolean(p));
@@ -141,13 +148,13 @@ export default function HomePage() {
                   />
                 </div>
 
-                {/* Floating Badge 1: Laravel Expert */}
+                {/* Floating Badge 1: Backend (Laravel) */}
                 <div
                   style={{ padding: "10px" }}
                   className="absolute -left-3 sm:-left-7 top-8 sm:top-12 z-20 rounded-2xl btn-base btn-outline !bg-[var(--glass-card-bg)] backdrop-blur-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[var(--color-text)] whitespace-nowrap"
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FF2D20] shadow-[0_0_12px_#FF2D20] shrink-0" />
-                  <span className="tracking-wide">Laravel Expert</span>
+                  <span className="tracking-wide">Backend (Laravel)</span>
                 </div>
 
                 {/* Floating Badge 2: WordPress & WooCommerce */}
@@ -173,7 +180,7 @@ export default function HomePage() {
               style={{ padding: "8px 20px" }}
               className="inline-block self-center rounded-xl text-xs font-bold uppercase tracking-wider bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-[var(--color-accent)]/25 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[var(--color-accent)]/20 hover:border-[var(--color-accent)]/50 hover:shadow-[0_0_24px_rgba(103,108,219,0.35),inset_0_0_12px_rgba(103,108,219,0.2)]"
             >
-              Specialized Engineering
+              Core Expertise
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-text)]">
               Two Complementary Pillars of Excellence
@@ -184,10 +191,10 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {/* Pillar 1: Backend Architecture (padding: 20px, reduced inner gap, ul padding: 20px) */}
+            {/* Pillar 1: Backend Architecture */}
             <div
-              style={{ padding: "20px" }}
-              className="glass-card relative overflow-hidden group flex flex-col justify-between gap-6 h-full"
+              style={{ padding: "28px" }}
+              className="glass-card relative overflow-hidden group flex flex-col justify-start gap-4 h-full hover:border-[var(--color-primary-light)]/40 transition-all duration-300"
             >
               <div className="flex flex-col gap-3">
                 <div className="w-14 h-14 rounded-2xl bg-[var(--color-primary)]/12 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary-light)] flex items-center justify-center border border-[var(--color-primary)]/25 dark:border-[var(--color-primary)]/30 group-hover:scale-105 transition-transform p-3.5">
@@ -220,10 +227,10 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Pillar 2: Custom WordPress & WooCommerce (padding: 20px, reduced inner gap, ul padding: 20px 0) */}
+            {/* Pillar 2: Custom WordPress & WooCommerce */}
             <div
-              style={{ padding: "20px" }}
-              className="glass-card relative overflow-hidden group flex flex-col justify-between gap-6 h-full"
+              style={{ padding: "28px" }}
+              className="glass-card relative overflow-hidden group flex flex-col justify-start gap-4 h-full hover:border-[var(--color-accent)]/40 transition-all duration-300"
             >
               <div className="flex flex-col gap-3">
                 <div className="w-14 h-14 rounded-2xl bg-[var(--color-accent)]/12 dark:bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center border border-[var(--color-accent)]/25 dark:border-[var(--color-accent)]/30 group-hover:scale-105 transition-transform p-3.5">
@@ -311,12 +318,12 @@ export default function HomePage() {
               style={{ padding: "20px" }}
               className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-7 sm:gap-8 self-center"
             >
-              {/* Available for Immediate Engagement - Neon Cyber Depth Hover */}
+              {/* Let's Collaborate - Neon Cyber Depth Hover */}
               <span
                 style={{ padding: "8px 20px" }}
                 className="inline-flex items-center justify-center self-center rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-500/20 dark:hover:bg-emerald-500/25 hover:border-emerald-500/50 hover:shadow-[0_0_24px_rgba(16,185,129,0.35),inset_0_0_12px_rgba(16,185,129,0.2)]"
               >
-                <span>Available for Immediate Engagement</span>
+                <span>Let&apos;s Collaborate</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-text)] tracking-tight text-center w-full">
@@ -333,7 +340,7 @@ export default function HomePage() {
                   href="/contact"
                   className="btn-base btn-primary shadow-lg shadow-[var(--color-primary)]/25"
                 >
-                  <span>Let&apos;s Talk Together</span>
+                  <span>Get in Touch</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a

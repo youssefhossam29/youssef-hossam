@@ -51,7 +51,7 @@ export const projectsData: Project[] = [
       "Laravel Passport",
       "Spatie Media Library",
     ],
-    isFeatured: false,
+    isFeatured: true,
   },
   {
     id: "mawrid",
@@ -128,7 +128,6 @@ export const projectsData: Project[] = [
       "WordPress",
       "WooCommerce",
       "Elementor",
-      "Elementor Pro",
       "WhatsApp Chat Integration",
     ],
     isFeatured: false,
@@ -197,15 +196,14 @@ export const projectsData: Project[] = [
     country: "Egypt",
     industry: "Education & EdTech",
     image: "/projects/dataskool.png",
-    link: "dataskool.ai",
-    liveUrl: "https://dataskool.ai",
+    link: "dataskool.net",
+    liveUrl: "https://dataskool.net/",
     desc: "Modern EdTech platform powered by Tutor LMS and WooCommerce, designed for data analytics education, offering interactive online courses and social OAuth authentication.",
     description:
       "Modern EdTech platform powered by Tutor LMS and WooCommerce, designed for data analytics education, offering interactive online courses and social OAuth authentication.",
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "Tutor LMS",
       "WooCommerce",
       "ACF",
@@ -231,7 +229,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "Edwiser Bridge (Moodle Integration)",
       "WooCommerce",
       "FunnelKit Cart",
@@ -259,7 +256,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "Google Reviews Integration",
       "Instagram Feed",
     ],
@@ -283,7 +279,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "ACF",
       "Polylang",
       "Amelia Booking",
@@ -292,8 +287,41 @@ export const projectsData: Project[] = [
       "Stripe Gateway",
       "WooCommerce",
     ],
-    isFeatured: false,
+    isFeatured: true,
   },
+  {
+    id: "aqlam",
+    name: "Aqlam",
+    title: "Aqlam",
+    category: "E-Learning & LMS",
+    service: "E-Learning & LMS",
+    location: "UAE",
+    country: "UAE",
+    industry: "Education & EdTech",
+    image: "/projects/aqlam-org.png",
+    link: "aqlam.org",
+    liveUrl: "https://aqlam.org",
+    desc: "UAE-based K-12 EdTech platform featuring Daily.co live virtual classrooms, gamified learning via myCred, and recurring subscriptions with Tabby and Stripe payments.",
+    description:
+      "UAE-based K-12 EdTech platform featuring Daily.co live virtual classrooms, gamified learning via myCred, and recurring subscriptions with Tabby and Stripe payments.",
+    tools: [
+      "WordPress",
+      "Elementor",
+      "ACF",
+      "Polylang",
+      "Amelia Booking",
+      "Daily.co Integration",
+      "Stripe Payments",
+      "WooCommerce",
+      "Better Messages",
+      "FunnelKit Checkout",
+      "Social Login",
+      "WooCommerce Subscription",
+      "myCred Points",
+    ],
+    isFeatured: true,
+  },
+
 
   // 4. Corporate & Portfolio
   {
@@ -314,7 +342,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "Polylang",
       "ACF",
     ],
@@ -356,12 +383,11 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "JetEngine",
       "Polylang",
       "GSheet Connector for Elementor Forms",
     ],
-    isFeatured: false,
+    isFeatured: true,
   },
   {
     id: "brightevents",
@@ -381,7 +407,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "Polylang",
       "ACF",
     ],
@@ -405,7 +430,6 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "ACF",
       "Polylang",
       "GSheet Connector for Forms",
@@ -430,12 +454,11 @@ export const projectsData: Project[] = [
     tools: [
       "WordPress",
       "Elementor",
-      "Elementor Pro",
       "ACF",
       "Polylang",
       "GSheet Connector for Forms",
     ],
-    isFeatured: false,
+    isFeatured: true,
   },
 
   {
@@ -453,7 +476,7 @@ export const projectsData: Project[] = [
     desc: "Single-page promotional landing page for a self-discovery book, designed to drive Amazon book sales and facilitate one-on-one author consultations.",
     description:
       "Single-page promotional landing page for a self-discovery book, designed to drive Amazon book sales and facilitate one-on-one author consultations.",
-    tools: ["WordPress", "Elementor", "Elementor Pro"],
+    tools: ["WordPress", "Elementor"],
     isFeatured: false,
   },
 ];
