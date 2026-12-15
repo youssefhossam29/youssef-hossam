@@ -15,7 +15,7 @@ export const siteConfig = {
     title: "Software Engineer",
     specialty: "Software Engineer (Laravel / WordPress)",
     shortBio:
-      "Software Engineer (Laravel/WordPress) specializing in building scalable RESTful APIs, database architectures, and real-time web applications using PHP, Laravel, and MySQL. Experienced in integrating external services and payment gateways, and proficient in developing advanced LMS and e-commerce platforms.",
+      "Mid-level Backend Engineer (Laravel / PHP) with over two years of hands-on experience building scalable web applications, designing relational databases, and developing RESTful APIs documented with Swagger/OpenAPI, alongside building WordPress and WooCommerce solutions.",
     militaryStatus: "Completed Military Service",
     slogan:
       "Delivering scalable Laravel web apps and custom WordPress platforms tailored to help businesses grow and succeed.",

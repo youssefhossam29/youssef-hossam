@@ -77,11 +77,11 @@ export default function AboutPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
-                A Software Engineer currently working as a Backend Laravel Developer at Gen-Tech, holding a B.Sc. in Computer Science and Statistics from the Faculty of Science at Alexandria University (GPA: 3.6 / 4.0).
+                Mid-level Backend Engineer (Laravel / PHP) with over two years of hands-on experience building scalable web applications, designing relational databases, and developing RESTful APIs documented with Swagger/OpenAPI. Holds a B.Sc. in Computer Science and Statistics from Alexandria University (GPA: 3.6 / 4.0) and has completed military service.
               </p>
 
               <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
-                I specialize in delivering end-to-end digital solutions—ranging from scalable Laravel backend applications to high-converting WordPress platforms, including custom E-Commerce stores, interactive LMS portals, and multilingual corporate websites engineered to help businesses scale with confidence.
+                Experienced in integrating third-party services—including payment gateways (Paymob, Stripe, Fawry), S3-compatible storage (MinIO), and OAuth authentication—alongside building WordPress and WooCommerce solutions such as e-commerce stores, LMS platforms, and corporate websites focused on clean, maintainable code.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-2">
@@ -314,7 +314,7 @@ export default function AboutPage() {
                   Backend Development
                 </h3>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                  Building scalable web applications and RESTful APIs using PHP &amp; Laravel. Focused on clean architectures and secure third-party integrations.
+                  Mid-level Backend Engineer (Laravel / PHP) building scalable web applications, relational MySQL databases, and RESTful APIs documented with Swagger/OpenAPI, with secure third-party integrations and real-time WebSockets.
                 </p>
               </div>
               <ul
@@ -322,14 +322,19 @@ export default function AboutPage() {
                 className="flex flex-col gap-3.5 border-t border-white/8 text-sm text-slate-200"
               >
                 {[
-                  "Designing scalable, well-structured APIs documented via Swagger/OpenAPI.",
-                  "Securing REST endpoints with token authentication and API rate limiting.",
-                  "Implementing secure OAuth social login (Google, Microsoft, GitHub, X, Discord).",
-                  "Designing relational MySQL schemas with a focus on query optimization.",
-                  "Managing asynchronous background jobs, scheduled tasks, and queue workers for high-throughput operations.",
-                  "Building real-time chat & notification using Laravel Reverb and WebSockets.",
-                  "Integrating secure payment workflows and financial transactions.",
-                  "Managing file uploads and cloud storage integrations using MinIO S3 object storage, and Spatie Media Library.",
+                  "Developed and maintained scalable RESTful APIs using Laravel to power complex, multi-role business workflows.",
+                  "Designed and optimized relational MySQL database schemas and complex queries to ensure high application performance.",
+                  "Developed and enhanced an existing wallet and financial management system, implementing dynamic commission calculations, milestone-based refunds, and user balance tracking (available, held, and total), with administrative controls.",
+                  "Refactored and optimized existing codebases to improve maintainability, reduce code duplication, and support future feature development.",
+                  "Integrated Paymob and Stripe payment gateways to support secure B2B transactions and automated corporate wallet top-ups.",
+                  "Implemented secure authentication and authorization systems utilizing Laravel Passport and Laravel Socialite (Google & Microsoft OAuth 2.0).",
+                  "Configured secure cloud storage solutions using MinIO (S3-compatible) storage with pre-signed URLs and Spatie Media Library for optimized file handling.",
+                  "Implemented request validation, exception handling, and standardized API responses to ensure consistent and reliable API behavior.",
+                  "Designed and optimized database queries and application logic to improve response times and reduce unnecessary database operations.",
+                  "Documented API endpoints utilizing Swagger/OpenAPI to streamline front-end integrations.",
+                  "Built real-time bidirectional communication features, including live chat and instant notifications, using Laravel Reverb and WebSockets.",
+                  "Developed dynamic training session management modules, customizable exercise blocks, and real-time user progress tracking.",
+                  "Managed source code and development workflows using Git and GitLab, supporting collaborative development and code maintenance.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3.5 leading-relaxed">
                     <span className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 mt-0.5">
@@ -362,12 +367,16 @@ export default function AboutPage() {
                 className="flex flex-col gap-3.5 border-t border-white/8 text-sm text-slate-200"
               >
                 {[
-                  "Developing custom WordPress plugins to extend core functionality.",
-                  "Building E-Commerce stores using WooCommerce and FunnelKit Cart.",
-                  "Integrating payment gateways and shipping providers including Stripe, Paymob, and Bosta.",
-                  "Architecting interactive LMS and booking platforms using Tutor LMS, Moodle (Edwiser), Amelia, and Daily.co.",
-                  "Designing dynamic content structures (Custom Post Types & Loops) powered by ACF and JetEngine.",
-                  "Implementing seamless multilingual website architectures and localization using Polylang and Loco Translate.",
+                  "Developed and customized WordPress websites to align with client brand identities, business requirements, and functional specifications.",
+                  "Ensured mobile-first responsiveness and cross-browser compatibility across different devices, screen sizes, and resolutions.",
+                  "Developed dynamic content structures using Custom Post Types (CPTs), custom fields, custom taxonomies, and relational query loops with JetEngine.",
+                  "Built flexible content models and reusable page sections using Advanced Custom Fields (ACF), enabling non-technical clients to manage dynamic content while maintaining design consistency.",
+                  "Developed custom WordPress plugins using native action and filter hooks to implement client-specific functionality and business logic.",
+                  "Customized and extended third-party platforms, including Learning Management Systems (LMS) and Amelia Booking, to support training management and automate appointment scheduling.",
+                  "Developed and configured WooCommerce stores, managing variable products, product attributes, and inventory management workflows.",
+                  "Integrated third-party payment gateways, including Paymob, Stripe, and Fawry, and configured secure payment and checkout workflows.",
+                  "Optimized WordPress website performance by improving asset loading, managing plugins, and applying front-end optimization techniques to enhance page loading speed and user experience.",
+                  "Implemented multilingual website functionality using Polylang, enabling content management and language switching across multiple languages.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3.5 leading-relaxed">
                     <span className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 mt-0.5">

@@ -56,7 +56,7 @@ export default function HomePage() {
 
               {/* Bio / Description (High contrast, easy to read) */}
               <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Specializing in building scalable Laravel web applications, robust RESTful APIs, and custom WordPress solutions—including E-Commerce stores, LMS platforms, and corporate websites—built for businesses looking to scale with confidence.
+                Mid-level Backend Engineer (Laravel / PHP) with over two years of hands-on experience building scalable web applications, relational databases, and Swagger-documented RESTful APIs—alongside custom WordPress, WooCommerce, and LMS solutions.
               </p>
 
               {/* CTA Buttons: Keep In Touch (Primary) & View CV (Secondary) */}
@@ -197,7 +197,7 @@ export default function HomePage() {
                 Backend Development
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                Building scalable web applications and RESTful APIs using PHP &amp; Laravel. Focused on clean architectures and secure third-party integrations.
+                Building scalable Laravel web applications, relational MySQL databases, and Swagger-documented RESTful APIs—with Paymob &amp; Stripe payments, MinIO S3 storage, OAuth 2.0, and real-time WebSockets via Laravel Reverb.
               </p>
             </div>
 
@@ -213,7 +213,7 @@ export default function HomePage() {
                 WordPress, E-Commerce &amp; LMS Platforms
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                Building responsive, high-performing, and multilingual WordPress solutions, including e-commerce stores, LMS platforms, and corporate websites, alongside custom plugin development.
+                Building responsive, multilingual WordPress solutions—including WooCommerce stores, LMS &amp; Amelia booking platforms, and corporate websites—with custom plugins, JetEngine/ACF dynamic content, and Paymob, Stripe &amp; Fawry gateways.
               </p>
             </div>
           </div>
